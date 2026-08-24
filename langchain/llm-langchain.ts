@@ -12,11 +12,11 @@ const llm = new ChatGoogleGenerativeAI({
 
 async function runAgent() {
     try {
-        const msg = await llm.invoke([
+        const llm_content = await llm.invoke([
             ["system", "You are a helpful assistant."],
             ["user", "Write a poem about the moon."]
         ])
-        console.log(msg);
+        console.log(llm_content.content);
     } catch (error: any) {
         console.error("Agent Error:", error.message, error.stack);
     }
